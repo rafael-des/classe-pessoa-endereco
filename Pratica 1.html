@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pessoa e Endereço</title>
+</head>
+<body>
+
+<h2>Abra o console (F12)</h2>
+
+<script>
+  // ===== Classe Endereco =====
+  class Endereco {
+    constructor(logradouro, numero, bairro, cidade, estado, cep) {
+      this._logradouro = logradouro;
+      this._numero = numero;
+      this._bairro = bairro;
+      this._cidade = cidade;
+      this._estado = estado;
+      this._cep = cep;
+    }
+
+    get logradouro() {
+      return this._logradouro;
+    }
+    set logradouro(valor) {
+      this._logradouro = valor;
+    }
+
+    get numero() {
+      return this._numero;
+    }
+    set numero(valor) {
+      this._numero = valor;
+    }
+
+    get bairro() {
+      return this._bairro;
+    }
+    set bairro(valor) {
+      this._bairro = valor;
+    }
+
+    get cidade() {
+      return this._cidade;
+    }
+    set cidade(valor) {
+      this._cidade = valor;
+    }
+
+    get estado() {
+      return this._estado;
+    }
+    set estado(valor) {
+      this._estado = valor;
+    }
+
+    get cep() {
+      return this._cep;
+    }
+    set cep(valor) {
+      this._cep = valor;
+    }
+
+    enderecoCompleto() {
+      return `${this._logradouro}, ${this._numero} - ${this._bairro}, ${this._cidade}/${this._estado} - CEP: ${this._cep}`;
+    }
+  }
+
+  // ===== Classe Pessoa =====
+  class Pessoa {
+    constructor(nome, cpf, endereco) {
+      this._nome = nome;
+      this._cpf = cpf;
+      this._endereco = endereco;
+    }
+
+    get nome() {
+      return this._nome;
+    }
+    set nome(valor) {
+      this._nome = valor;
+    }
+
+    get cpf() {
+      return this._cpf;
+    }
+    set cpf(valor) {
+      this._cpf = valor;
+    }
+
+    get endereco() {
+      return this._endereco;
+    }
+    set endereco(valor) {
+      this._endereco = valor;
+    }
+
+    mostrarDados() {
+      return `
+Nome: ${this._nome}
+CPF: ${this._cpf}
+Endereço: ${this._endereco.enderecoCompleto()}
+      `;
+    }
+  }
+
+  // ===== Teste =====
+  const endereco = new Endereco(
+    "Rua das Flores",
+    100,
+    "Centro",
+    "Ribeirão das Neves",
+    "MG",
+    "33800-000"
+  );
+
+  const pessoa = new Pessoa(
+    "Rafael",
+    "123.456.789-00",
+    endereco
+  );
+
+  console.log(pessoa.mostrarDados());
+</script>
+
+</body>
+</html>
